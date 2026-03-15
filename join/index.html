@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modoo'ya Katıl</title>
+  <style>
+    body {
+      font-family: -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f2f2f7;
+      color: #1c1c1e;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 32px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .emoji { font-size: 56px; margin-bottom: 16px; }
+    h1 { font-size: 22px; font-weight: 700; margin: 0 0 8px; }
+    p { color: #6e6e73; font-size: 15px; margin: 0 0 28px; line-height: 1.5; }
+    .btn {
+      display: inline-block;
+      background: #34c759;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      margin-bottom: 12px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .store-btn {
+      display: inline-block;
+      color: #007aff;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .code-badge {
+      background: #f2f2f7;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">🍅</div>
+    <h1>Odak Odasına Katıl</h1>
+    <p>Aşağıdaki butona bas, Modoo açılacak ve otomatik odaya gireceksin.</p>
+    <div class="code-badge" id="codeDisplay">———</div><br>
+    <a class="btn" id="openBtn" href="#">Modoo'da Aç</a>
+    <br>
+    <a class="store-btn" href="https://apps.apple.com/app/id_BURAYA_APP_ID">
+      Modoo yüklü değil mi? İndir →
+    </a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code') || '';
+    if (code) {
+      document.getElementById('codeDisplay').textContent = code.toUpperCase();
+      document.getElementById('openBtn').href = 'modoo://join?code=' + code.toUpperCase();
+    }
+    // Otomatik aç (mobilde)
+    if (code && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      setTimeout(() => {
+        window.location.href = 'modoo://join?code=' + code.toUpperCase();
+      }, 800);
+    }
+  </script>
+</body>
+</html>
